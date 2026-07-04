@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rafa XV Anos ✦ Obrigada pela Companhia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-dim: #A8891A;
+      --gold-light: #F2D878;
+      --bg: #080503;
+      --bg2: #100A04;
+      --text: #F0E4C8;
+      --text-dim: #C8B48A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 56px;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      background: url('rafa.jpg') center 20% / cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,5,3,0.15) 0%,
+        rgba(8,5,3,0.1)  35%,
+        rgba(8,5,3,0.7)  70%,
+        rgba(8,5,3,0.98) 100%
+      );
+    }
+
+    .hero-top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold)     0px, var(--gold)     10px,
+        transparent     10px, transparent    18px,
+        var(--gold-dim) 18px, var(--gold-dim) 26px,
+        transparent     26px, transparent    34px
+      );
+      opacity: 0.7;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .hero-diamonds {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-diamonds span {
+      color: var(--gold);
+      font-size: 14px;
+      opacity: 0.75;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(68px, 18vw, 120px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-light);
+      line-height: 0.85;
+      letter-spacing: -1px;
+      text-shadow: 0 0 60px rgba(212,175,55,0.25);
+    }
+
+    .hero-sub {
+      font-size: clamp(9px, 2.5vw, 12px);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 14px;
+      margin-bottom: 36px;
+    }
+
+    .scroll-down {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.5;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .scroll-down span {
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .scroll-down svg { color: var(--gold); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: translateY(0); }
+      50% { opacity: 0.7; transform: translateY(6px); }
+    }
+
+    /* ─── DIVIDER ───────────────────────────── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 48px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim));
+    }
+    .divider-line.rev {
+      background: linear-gradient(to left, transparent, var(--gold-dim));
+    }
+
+    .divider-center {
+      padding: 0 14px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .divider-center svg {
+      fill: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* ─── MENSAGEM ──────────────────────────── */
+    .mensagem-section {
+      padding: 72px 28px 60px;
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 40px;
+    }
+
+    .mensagem-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(17px, 4.5vw, 22px);
+      font-style: italic;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .mensagem-text p { margin-bottom: 20px; }
+    .mensagem-text p:last-child { margin-bottom: 0; }
+
+    .assinatura {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 5.5vw, 30px);
+      color: var(--gold-light);
+      margin-top: 40px;
+      font-style: italic;
+    }
+
+    /* ─── BORDER STRIP ──────────────────────── */
+    .strip {
+      width: 100%;
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold)     0, var(--gold)     8px,
+        transparent     8px, transparent   16px,
+        var(--gold-dim) 16px, var(--gold-dim) 22px,
+        transparent     22px, transparent  30px
+      );
+      opacity: 0.35;
+    }
+
+    /* ─── VÍDEOS ────────────────────────────── */
+    .videos-section {
+      padding: 72px 28px 60px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .videos-heading {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .videos-heading h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 9vw, 48px);
+      font-weight: 400;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .videos-heading p {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      opacity: 0.7;
+    }
+
+    .video-card {
+      margin-bottom: 52px;
+    }
+
+    .video-card:last-child { margin-bottom: 0; }
+
+    .video-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 5vw, 24px);
+      font-style: italic;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .video-title::before,
+    .video-title::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold-dim);
+      opacity: 0.6;
+    }
+
+    .video-frame {
+      position: relative;
+      padding-bottom: 177.78%;
+      background: #000;
+      border: 1px solid rgba(212,175,55,0.18);
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ─── FOOTER ────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 56px 24px 48px;
+    }
+
+    .footer-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--gold);
+      opacity: 0.35;
+      letter-spacing: 12px;
+      margin-bottom: 20px;
+    }
+
+    .footer-text {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      opacity: 0.35;
+    }
+
+    /* ─── AFRICAN SVG PATTERNS ──────────────── */
+    .pattern-bar {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .pattern-bar svg { display: block; width: 100%; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-top-bar"></div>
+    <div class="hero-content">
+      <div class="hero-diamonds">
+        <span>◆</span><span>◇</span><span>◆</span><span>◇</span><span>◆</span>
+      </div>
+      <h1 class="hero-name">Rafa</h1>
+      <p class="hero-sub">XV Anos &nbsp;·&nbsp; Uma Celebração</p>
+      <div class="scroll-down">
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PADRÃO AFRICANO SVG -->
+  <div class="pattern-bar">
+    <svg viewBox="0 0 1080 28" preserveAspectRatio="none" height="28" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="kente" x="0" y="0" width="36" height="28" patternUnits="userSpaceOnUse">
+          <rect width="36" height="28" fill="#080503"/>
+          <polygon points="0,0 18,14 36,0" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+          <polygon points="0,28 18,14 36,28" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+          <line x1="0" y1="14" x2="36" y2="14" stroke="#A8891A" stroke-width="0.5" opacity="0.4"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="28" fill="url(#kente)"/>
+    </svg>
+  </div>
+
+  <!-- MENSAGEM -->
+  <section class="mensagem-section">
+    <p class="section-label">✦ &nbsp; Uma mensagem de coração &nbsp; ✦</p>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-center">
+        <svg width="8" height="8" viewBox="0 0 8 8"><polygon points="4,0 8,4 4,8 0,4"/></svg>
+        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="6,0 12,6 6,12 0,6"/></svg>
+        <svg width="8" height="8" viewBox="0 0 8 8"><polygon points="4,0 8,4 4,8 0,4"/></svg>
+      </div>
+      <div class="divider-line rev"></div>
+    </div>
+
+    <div class="mensagem-text">
+      <p>A música sempre foi uma forma de expressar o que palavras, muitas vezes, não conseguem.</p>
+      <p>Por isso, preparei este presente com todo o meu carinho. Aqui você encontrará um pedacinho de mim, da minha história e da alegria de celebrar este momento ao seu lado.</p>
+      <p>Obrigada por fazer parte dos meus 15 anos.</p>
+    </div>
+
+    <div class="assinatura">Com carinho, Rafaella Marciano</div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip"></div>
+  <div class="pattern-bar">
+    <svg viewBox="0 0 1080 28" preserveAspectRatio="none" height="28" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1080" height="28" fill="url(#kente)"/>
+    </svg>
+  </div>
+
+  <!-- VÍDEOS -->
+  <section class="videos-section">
+    <div class="videos-heading">
+      <h2>Minhas canções favoritas</h2>
+      <p>para você</p>
+    </div>
+
+    <!-- Vídeo 1: Sina -->
+    <div class="video-card">
+      <div class="video-title">Sina</div>
+      <div class="video-frame">
+        <iframe
+          src="https://player.vimeo.com/video/1206802257?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Sina - Rafa XV Anos"></iframe>
+      </div>
+    </div>
+
+    <!-- Vídeo 2: Eu Preciso Dizer -->
+    <div class="video-card">
+      <div class="video-title">Eu Preciso Dizer</div>
+      <div class="video-frame">
+        <iframe
+          src="https://player.vimeo.com/video/1206802259?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Eu Preciso Dizer - Rafa XV Anos"></iframe>
+      </div>
+    </div>
+
+    <!-- Vídeo 3: Água da Minha Sede -->
+    <div class="video-card">
+      <div class="video-title">Água da Minha Sede</div>
+      <div class="video-frame">
+        <iframe
+          src="https://player.vimeo.com/video/1206802258?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Água da Minha Sede - Rafa XV Anos"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP BOTTOM -->
+  <div class="pattern-bar">
+    <svg viewBox="0 0 1080 28" preserveAspectRatio="none" height="28" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1080" height="28" fill="url(#kente)"/>
+    </svg>
+  </div>
+  <div class="strip"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-ornament">◆ ◇ ◆ ◇ ◆</div>
+    <p class="footer-text">Rafa XV Anos &nbsp;·&nbsp; Com amor</p>
+  </footer>
+
+  <script src="https://player.vimeo.com/api/player.js"></script>
+</body>
+</html>

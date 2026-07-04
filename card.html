@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cartão Rafa XV Anos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 32px 16px;
+      font-family: 'Montserrat', sans-serif;
+      gap: 16px;
+    }
+    .hint {
+      color: #999;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-align: center;
+      line-height: 1.8;
+    }
+    .hint strong { color: #D4AF37; }
+    .card {
+      width: 400px;
+      height: 600px;
+      background: #080503;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.9);
+      flex-shrink: 0;
+    }
+    .card-photo {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 54%;
+      background: url('rafa.jpg') center 15% / cover no-repeat;
+      background-color: #1a0e04;
+    }
+    .card-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(8,5,3,0.05) 0%, rgba(8,5,3,0.3) 60%, rgba(8,5,3,1) 100%);
+    }
+    .kente-strip {
+      position: absolute;
+      top: 54%;
+      left: 0; right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #D4AF37 0, #D4AF37 8px, transparent 8px, transparent 16px, #A8891A 16px, #A8891A 22px, transparent 22px, transparent 30px);
+      opacity: 0.7;
+      z-index: 2;
+    }
+    .strip-h {
+      position: absolute;
+      left: 0; right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(90deg, #D4AF37 0, #D4AF37 7px, transparent 7px, transparent 14px, #A8891A 14px, #A8891A 20px, transparent 20px, transparent 27px);
+      opacity: 0.55;
+      z-index: 4;
+    }
+    .strip-top { top: 0; }
+    .strip-bot { bottom: 0; }
+    .border-outer {
+      position: absolute;
+      inset: 8px;
+      border: 1.5px solid rgba(212,175,55,0.5);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .corner { position: absolute; width: 22px; height: 22px; z-index: 4; }
+    .corner svg { fill: none; stroke: #D4AF37; stroke-width: 2; opacity: 0.8; }
+    .c-tl { top: 6px; left: 6px; }
+    .c-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .c-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .c-br { bottom: 6px; right: 6px; transform: scale(-1,-1); }
+    .card-body {
+      position: absolute;
+      top: calc(54% + 8px);
+      bottom: 0; left: 0; right: 0;
+      padding: 14px 22px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .ornament { color: #D4AF37; font-size: 13px; letter-spacing: 10px; opacity: 0.7; margin-bottom: 4px; }
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 56px;
+      color: #F2D878;
+      line-height: 1;
+      text-shadow: 0 0 30px rgba(212,175,55,0.3);
+      margin-bottom: 2px;
+    }
+    .card-xv { font-size: 11px; letter-spacing: 7px; text-transform: uppercase; color: #C8B48A; margin-bottom: 8px; }
+    .divider { width: 130px; height: 1px; background: linear-gradient(to right, transparent, #D4AF37, transparent); margin-bottom: 10px; }
+    .card-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #ECD8B8;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .signature { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: #D4AF37; line-height: 1.5; opacity: 0.9; flex: 1; }
+    .signature em { display: block; font-size: 16px; color: #F2D878; font-style: italic; margin-top: 2px; }
+    .qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .qr-wrap img { width: 76px; height: 76px; image-rendering: pixelated; border: 1.5px solid rgba(212,175,55,0.3); padding: 3px; background: #080503; }
+    .qr-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: #D4AF37; opacity: 0.65; }
+    @media print {
+      body { background: white; padding: 0; min-height: unset; }
+      .hint { display: none; }
+      .card { width: 10cm; height: 15cm; box-shadow: none; }
+      .card-name { font-size: 1.6cm; }
+      .card-msg  { font-size: 0.42cm; }
+      .signature { font-size: 0.38cm; }
+      .signature em { font-size: 0.48cm; }
+      @page { size: 10cm 15cm; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <p class="hint">
+    <strong>⚠ Para a foto aparecer:</strong> salve a foto da Rafa com o nome <strong>rafa.jpg</strong> na mesma pasta deste arquivo.<br>
+    Depois abra no navegador · <strong>Ctrl+P</strong> para imprimir · Tamanho 10×15cm
+  </p>
+  <div class="card">
+    <div class="card-photo"></div>
+    <div class="kente-strip"></div>
+    <div class="strip-h strip-top"></div>
+    <div class="strip-h strip-bot"></div>
+    <div class="border-outer"></div>
+    <div class="corner c-tl"><svg viewBox="0 0 22 22"><polyline points="22,11 11,11 11,0"/></svg></div>
+    <div class="corner c-tr"><svg viewBox="0 0 22 22"><polyline points="22,11 11,11 11,0"/></svg></div>
+    <div class="corner c-bl"><svg viewBox="0 0 22 22"><polyline points="22,11 11,11 11,0"/></svg></div>
+    <div class="corner c-br"><svg viewBox="0 0 22 22"><polyline points="22,11 11,11 11,0"/></svg></div>
+    <div class="card-body">
+      <div class="ornament">◆ &nbsp; ◇ &nbsp; ◆</div>
+      <div class="card-name">Rafa</div>
+      <div class="card-xv">XV Anos</div>
+      <div class="divider"></div>
+      <div class="card-msg">
+        A música sempre foi uma forma de expressar o que palavras, muitas vezes, não conseguem.
+        Por isso, preparei este presente com todo o meu carinho. Ao escanear este QR Code,
+        você encontrará um pedacinho de mim, das minhas canções favoritas e da gratidão
+        por celebrar este momento ao seu lado.
+      </div>
+      <div class="card-footer">
+        <div class="signature">
+          Obrigada por fazer<br>parte dos meus 15 anos.<br>
+          <em>Rafaella Marciano</em>
+        </div>
+        <div class="qr-wrap">
+          <img src="data:image/png;base64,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" alt="QR Code">
+          <div class="qr-label">Escaneie</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
